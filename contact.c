@@ -4,6 +4,8 @@
 #include "contact.h"
 #include "file.h"
 
+static int matches[100];
+static int matchCount = 0;
 
 void listContacts(AddressBook *addressBook) 
 {
@@ -142,6 +144,8 @@ void searchContact(AddressBook *addressBook)
             if(strstr(addressBook->contacts[i].name, search) != NULL)
             {
                 found++;
+                matches[found-1] = i;
+                matchCount = found;
                 printf("%-6d %-20.20s %-12s %-30s\n", found, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
             }
         }
@@ -152,6 +156,7 @@ void searchContact(AddressBook *addressBook)
         break;
 
         case 2:
+        {
         int i;
         printf("Enter mobile number to search: ");
         scanf(" %s", search);
@@ -163,6 +168,8 @@ void searchContact(AddressBook *addressBook)
                 if(strcmp(addressBook->contacts[i].phone, search) == 0)
                 {
                     found++;
+                    matches[found-1] = i;
+                    matchCount = found;
                     printf("%-6d %-20.20s %-12s %-30s\n", found, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
                     break; 
                 }
@@ -171,6 +178,7 @@ void searchContact(AddressBook *addressBook)
         if(found == 0)
         printf("No contact found\n");
         break;
+    }
         
         case 3:
         printf("Enter Email Id to search: ");
@@ -180,6 +188,8 @@ void searchContact(AddressBook *addressBook)
             if(strcmp(addressBook->contacts[i].email, search) == 0)
             {
                 found++;
+                matches[found-1] = i;
+                matchCount = found;
                 printf("%-6d %-20.20s %-12s %-30s\n", found, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
                 break;
             }
@@ -198,5 +208,30 @@ void editContact(AddressBook *addressBook)
 void deleteContact(AddressBook *addressBook)
 {
 	/* Define the logic for deletecontact */
-   
+   int sno, index;
+   char input[20];
+   if(addressBook->contactCount == 0)
+   {
+    printf("Address Book is Empty\n");
+    return;
+   }
+   searchContact(addressBook);
+   if(matchCount == 0)
+   return;
+   printf("Enter S.No of the contact to delete: ");
+   scanf(" %s", input);
+   sno = atoi(input);
+
+    if(sno < 1 || sno > matchCount)
+    {
+        printf("Invalid S.No\n");
+        return;
+    }
+    index = matches[sno-1];
+    for(int i = index; i < addressBook->contactCount-1; i++)
+    {
+        addressBook->contacts[i] = addressBook->contacts[i+1];
+    }
+    addressBook->contactCount--;
+    printf("Contact deleted Successfully!\n");
 }

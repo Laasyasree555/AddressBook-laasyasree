@@ -21,8 +21,8 @@ void listContacts(AddressBook *addressBook)
 }
 
 void initialize(AddressBook *addressBook) {  
-    // Load contacts from file during initialization (After files)
-    //loadContactsFromFile(addressBook);
+    //Load contacts from file during initialization (After files)
+    loadContactsFromFile(addressBook);
 }
 
 void saveAndExit(AddressBook *addressBook) {
@@ -201,9 +201,9 @@ void searchContact(AddressBook *addressBook)
 }
 void editContact(AddressBook *addressBook)
 {
-	/* Define the logic for Editcontact 
-    int sno, index;
-    char input[20];
+	//Define the logic for Editcontact 
+    int sno, index, choice;
+    char input[20], temp[50];
     if(addressBook->contactCount == 0)
     {
         printf("Address Book is Empty\n");
@@ -221,8 +221,54 @@ void editContact(AddressBook *addressBook)
         return;
     }
     index = matches[sno-1];
-    printf
-    switch()*/
+    printf("1. Name\n");
+    printf("2. Phone\n");
+    printf("3. Email\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+        switch(choice)
+    {
+        case 1:
+        printf("Enter new name: ");
+        scanf(" %[^\n]", temp);
+        strcpy(addressBook->contacts[index].name, temp);
+        printf("Contact updated successfully!\n");
+        break;
+
+        case 2:
+        printf("Enter new phone number: ");
+        scanf(" %49s", temp);
+        {
+            int res = phonenumber(addressBook, temp);
+            if(res == 1)
+            {
+                strcpy(addressBook->contacts[index].phone, temp);
+                printf("Contact updated successfully!\n");
+            }
+            else if(res == 2)
+                printf("Phone number already exists\n");
+        }
+        break;
+
+        case 3:
+        printf("Enter new email: ");
+        scanf(" %49s", temp);
+        {
+            int res = emailid(addressBook, temp);
+            if(res == 1)
+            {
+                strcpy(addressBook->contacts[index].email, temp);
+                printf("Contact updated successfully!\n");
+            }
+            else if(res == 2)
+                printf("Email already exists\n");
+        }
+        break;
+
+        default:
+        printf("Invalid choice\n");
+        break;
+    }
 }
 
 void deleteContact(AddressBook *addressBook)

@@ -27,7 +27,7 @@ int main() {
                 break;
             case 3:
                 editContact(&addressBook);
-                break;
+                break; 
             case 4:
                 deleteContact(&addressBook);
                 break;
@@ -36,7 +36,7 @@ int main() {
                 break;
             case 6:
                 printf("Saving and Exiting...\n");
-                //saveContactsToFile(&addressBook);
+                saveContactsToFile(&addressBook);
                 break;
             default:
                 printf("Invalid choice. Please try again.\n");

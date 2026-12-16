@@ -201,8 +201,28 @@ void searchContact(AddressBook *addressBook)
 }
 void editContact(AddressBook *addressBook)
 {
-	/* Define the logic for Editcontact */
-    
+	/* Define the logic for Editcontact 
+    int sno, index;
+    char input[20];
+    if(addressBook->contactCount == 0)
+    {
+        printf("Address Book is Empty\n");
+        return;
+    }
+    searchContact(addressBook);
+    if(matchCount == 0)
+    return;
+    printf("Enter S.No of the contact to edit: ");
+    scanf(" %s", input);
+    sno = atoi(input);
+    if(sno < 1 || sno > matchCount)
+    {
+        printf("Invalid S.No\n");
+        return;
+    }
+    index = matches[sno-1];
+    printf
+    switch()*/
 }
 
 void deleteContact(AddressBook *addressBook)
